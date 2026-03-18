@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial IoT Monitoring System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Maximl IoT Dashboard</h1>
+            <a href="/api/export/" class="btn-export">Download CSV Logs</a>
+        </header>
+
+        <div id="status-cards" class="dashboard-grid">
+            <!-- Dynamic Status Cards -->
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-card">
+                <h3 class="card-title">Temperature Telemetry (°C)</h3>
+                <canvas id="tempChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3 class="card-title">Vibration Analysis (mm/s)</h3>
+                <canvas id="vibrationChart"></canvas>
+            </div>
+        </div>
+
+        <div class="alerts-panel">
+            <h3 class="card-title">Live Alerts</h3>
+            <div id="alerts-list">
+                <!-- Dynamic Alerts -->
+                <p style="color: var(--text-secondary)">No active alerts.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>
